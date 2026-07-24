@@ -1,704 +1,566 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <title>L'Anniversaire de Thomas & Anne-Sophie</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <style>
-    :root {
-      --orange-brown: #B76B24;
-      --dark-teal: #145755;
-      --bg-light: #f7f3ec;
-      --text-dark: #1f1f1f;
-      --card-bg: #ffffff;
-      --accent: #ffd27f;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.08);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top left, #ffe2b8 0, #f7f3ec 40%, #e6f0ef 100%);
-      color: var(--text-dark);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-    }
-
-    .app {
-      width: 100%;
-      max-width: 720px;
-      padding: 16px 16px 32px;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--dark-teal), #0e3c3b);
-      color: #fff;
-      padding: 18px 18px 16px;
-      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(4px);
-    }
-
-    header h1 {
-      font-size: 1.35rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      letter-spacing: 0.03em;
-    }
-
-    header h1 span.cake {
-      font-size: 1.5rem;
-    }
-
-    header p.subtitle {
-      margin-top: 6px;
-      font-size: 0.85rem;
-      opacity: 0.92;
-    }
-
-    main {
-      margin-top: 16px;
-    }
-
-    .intro {
-      background: rgba(255, 255, 255, 0.9);
-      padding: 16px 14px;
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(20, 87, 85, 0.08);
-      margin-bottom: 16px;
-    }
-
-    .intro p {
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-
-    .progress-container {
-      margin-bottom: 18px;
-    }
-
-    .progress-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 6px;
-      font-size: 0.85rem;
-      color: var(--dark-teal);
-      font-weight: 600;
-    }
-
-    .progress-bar-outer {
-      width: 100%;
-      height: 9px;
-      border-radius: 999px;
-      background: rgba(20, 87, 85, 0.14);
-      overflow: hidden;
-    }
-
-    .progress-bar-inner {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--orange-brown), #ffc06e);
-      border-radius: inherit;
-      transition: width 0.45s ease-out;
-    }
-
-    .steps {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .step-card {
-      background: var(--card-bg);
-      border-radius: var(--radius-lg);
-      padding: 14px 14px 12px;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(183, 107, 36, 0.18);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .step-card::before {
-      content: attr(data-step-label);
-      position: absolute;
-      top: 0;
-      right: 10px;
-      transform: translateY(-50%);
-      background: var(--orange-brown);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      box-shadow: 0 6px 18px rgba(183, 107, 36, 0.45);
-    }
-
-    .step-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-    }
-
-    .step-title {
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--dark-teal);
-    }
-
-    .step-status {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-weight: 600;
-    }
-
-    .step-status.pending {
-      color: rgba(31, 31, 31, 0.4);
-    }
-
-    .step-status.done {
-      color: var(--orange-brown);
-    }
-
-    .step-clue {
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 10px;
-    }
-
-    .photo-reminder {
-      font-size: 0.85rem;
-      color: rgba(31, 31, 31, 0.7);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .photo-reminder span.icon {
-      font-size: 1.15rem;
-    }
-
-    .step-actions {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    button {
-      font-family: inherit;
-      border: none;
-      cursor: pointer;
-    }
-
-    .validate-btn {
-      background: linear-gradient(135deg, var(--orange-brown), #e5953b);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 6px 16px rgba(183, 107, 36, 0.5);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
-    }
-
-    .validate-btn span.icon {
-      font-size: 1.15rem;
-    }
-
-    .validate-btn:active {
-      transform: translateY(1px) scale(0.99);
-      box-shadow: 0 3px 10px rgba(183, 107, 36, 0.5);
-    }
-
-    .validate-btn.disabled {
-      opacity: 0.4;
-      cursor: default;
-      box-shadow: none;
-    }
-
-    .validate-btn.disabled:active {
-      transform: none;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .final-section {
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: var(--radius-lg);
-      padding: 14px 14px 16px;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid rgba(20, 87, 85, 0.18);
-      margin-bottom: 18px;
-    }
-
-    .final-message {
-      font-size: 0.96rem;
-      line-height: 1.6;
-      margin-bottom: 12px;
-    }
-
-    .final-map-wrapper {
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      border: 1px solid rgba(20, 87, 85, 0.25);
-    }
-
-    .final-map-wrapper iframe {
-      width: 100%;
-      height: 220px;
-      border: 0;
-      display: block;
-    }
-
-    .reset-section {
-      display: flex;
-      justify-content: center;
-      margin-top: 10px;
-    }
-
-    .reset-btn {
-      background: transparent;
-      border-radius: 999px;
-      border: 1px solid rgba(20, 87, 85, 0.45);
-      color: var(--dark-teal);
-      padding: 8px 16px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .reset-btn span.icon {
-      font-size: 1.1rem;
-    }
-
-    .reset-btn:hover {
-      background: rgba(20, 87, 85, 0.07);
-    }
-
-    footer {
-      text-align: center;
-      font-size: 0.75rem;
-      color: rgba(31, 31, 31, 0.45);
-      margin-top: 14px;
-    }
-
-    footer a {
-      color: var(--dark-teal);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    /* Confetti */
-    .confetti-container {
-      pointer-events: none;
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      z-index: 999;
-    }
-
-    .confetti-piece {
-      position: absolute;
-      width: 8px;
-      height: 14px;
-      border-radius: 2px;
-      opacity: 0;
-      animation: confetti-fall 2.6s ease-out forwards;
-      transform: translate3d(0, -100%, 0);
-    }
-
-    @keyframes confetti-fall {
-      0% {
-        opacity: 1;
-        transform: translate3d(var(--x-start), -100%, 0) rotateZ(0deg);
-      }
-      50% {
-        transform: translate3d(var(--x-mid), 40vh, 0) rotateZ(180deg);
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(var(--x-end), 100vh, 0) rotateZ(360deg);
-      }
-    }
-
-    /* Small screens */
-    @media (max-width: 480px) {
-      header {
-        border-radius: 0 0 16px 16px;
-      }
-      header h1 {
-        font-size: 1.25rem;
-      }
-      .app {
-        padding: 12px 10px 24px;
-      }
-      .step-card {
-        padding: 12px 12px 10px;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>L'Anniversaire de Thomas & Anne-Sophie</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4QjKkJ6VQ+T2vLhQxS7QJzG8QHuxZiZp+Dn1m0wZzw=" crossorigin=""/>
+    <style>
+        :root {
+            --primary: #B76B24;
+            --secondary: #145755;
+            --bg: #f7f2ec;
+            --text: #1f2933;
+            --card-bg: #ffffff;
+            --accent: #ffcf6c;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: radial-gradient(circle at top left, #fdf4e3 0, #f7f2ec 40%, #eef4f7 100%);
+            color: var(--text);
+        }
+        h1, h2, h3, h4 { margin: 0; }
+        button { font-family: inherit; }
+        a { color: var(--secondary); }
+        .app { min-height: 100vh; display: flex; flex-direction: column; }
+        header {
+            padding: 12px 16px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            position: sticky; top: 0; z-index: 20;
+        }
+        .brand-title { font-size: 1.1rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+        .brand-subtitle { font-size: 0.8rem; opacity: 0.9; }
+        main {
+            flex: 1; display: flex; flex-direction: column;
+            padding: 12px; max-width: 1100px; margin: 0 auto; width: 100%;
+        }
+        #welcome-screen {
+            flex: 1; display: flex; flex-direction: column;
+            justify-content: center; padding: 18px 12px 40px;
+            animation: fadeIn 0.6s ease-out;
+        }
+        .welcome-card {
+            background: rgba(255,255,255,0.95); border-radius: 18px;
+            padding: 20px 18px 24px;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.12);
+            border: 1px solid rgba(23,42,58,0.08);
+            position: relative; overflow: hidden;
+        }
+        .welcome-card::before {
+            content: ""; position: absolute; top: -40px; right: -40px;
+            width: 120px; height: 120px;
+            background: radial-gradient(circle, #ffd78a 0, #f6b469 40%, transparent 70%);
+            opacity: 0.8;
+        }
+        .welcome-card::after {
+            content: ""; position: absolute; bottom: -60px; left: -40px;
+            width: 150px; height: 150px;
+            background: radial-gradient(circle, #8bd5c0 0, #145755 55%, transparent 80%);
+            opacity: 0.45;
+        }
+        .welcome-inner { position: relative; z-index: 1; }
+        .welcome-title { font-size: 1.6rem; margin-bottom: 8px; color: var(--secondary); }
+        .welcome-subtitle { font-size: 1.1rem; margin-bottom: 12px; color: var(--primary); font-weight: 600; }
+        .welcome-description { font-size: 0.98rem; line-height: 1.45; margin-bottom: 18px; }
+        .highlight-box {
+            margin: 10px 0 20px; padding: 12px 14px; border-radius: 12px;
+            background: linear-gradient(135deg, rgba(183,107,36,0.12), rgba(20,87,85,0.08));
+            border: 1px dashed rgba(183,107,36,0.5); font-size: 0.96rem;
+        }
+        .highlight-title { font-weight: 700; margin-bottom: 6px; color: var(--primary); }
+        .welcome-meta {
+            font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+            margin-top: 12px; color: rgba(31,41,51,0.7);
+        }
+        .primary-btn {
+            display: inline-flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 12px 20px; border-radius: 999px; border: none;
+            cursor: pointer; font-size: 1rem; font-weight: 600;
+            background: linear-gradient(135deg, var(--primary), #d68535);
+            color: #fff; box-shadow: 0 10px 26px rgba(183,107,36,0.45);
+            transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.2s ease;
+        }
+        .primary-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(183,107,36,0.6); filter: brightness(1.05); }
+        .primary-btn:active { transform: translateY(1px) scale(0.98); }
+        .primary-btn-icon {
+            width: 22px; height: 22px; border-radius: 999px;
+            background: rgba(255,255,255,0.22);
+            display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+        }
+        .welcome-actions { margin-top: 4px; }
+        #main-app { display: none; flex-direction: column; gap: 12px; animation: fadeInUp 0.4s ease-out; }
+        .top-info { display: flex; flex-direction: column; gap: 8px; margin-bottom: 6px; }
+        .top-title { font-size: 1.2rem; font-weight: 700; color: var(--secondary); }
+        .top-subtitle { font-size: 0.9rem; color: rgba(31,41,51,0.9); }
+        .map-and-steps { display: flex; flex-direction: column; gap: 12px; }
+        #map {
+            width: 100%; height: 260px; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.18);
+            border: 1px solid rgba(0,0,0,0.06); background: #dfe7f1;
+        }
+        .progress-container {
+            margin-top: 4px; background: rgba(255,255,255,0.75);
+            border-radius: 999px; padding: 8px 12px;
+            display: flex; flex-direction: column; gap: 4px;
+            border: 1px solid rgba(20,87,85,0.1);
+        }
+        .progress-label-row {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase;
+            color: rgba(31,41,51,0.75);
+        }
+        .progress-bar-bg {
+            width: 100%; height: 8px; border-radius: 999px;
+            background: rgba(20,87,85,0.12); overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%; border-radius: inherit;
+            background: linear-gradient(90deg, #ffcf6c, var(--primary));
+            width: 0%; transition: width 0.35s ease-out;
+        }
+        .progress-steps-indicator { font-size: 0.78rem; color: rgba(20,87,85,0.9); font-weight: 600; }
+        .steps-list { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+        .step-card {
+            position: relative; background: rgba(255,255,255,0.96);
+            border-radius: 16px; padding: 10px 12px 11px;
+            border: 1px solid rgba(20,87,85,0.16);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+            display: flex; flex-direction: column; gap: 6px;
+        }
+        .step-card.locked { opacity: 0.72; filter: grayscale(0.1); }
+        .step-header { display: flex; align-items: center; gap: 10px; }
+        .step-number {
+            width: 32px; height: 32px; border-radius: 999px;
+            background: radial-gradient(circle at 30% 30%, #ffe9b1 0, #ffcf6c 45%, #d68535 100%);
+            color: #5c3714; display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 0.96rem;
+            box-shadow: 0 4px 12px rgba(183,107,36,0.6);
+        }
+        .step-title { font-size: 1rem; font-weight: 700; color: var(--secondary); }
+        .step-status {
+            margin-left: auto; font-size: 0.78rem; text-transform: uppercase;
+            letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px;
+            border: 1px solid rgba(20,87,85,0.25);
+            background: rgba(20,87,85,0.06); color: rgba(20,87,85,0.9);
+        }
+        .step-status.locked-label {
+            border-color: rgba(0,0,0,0.08); background: rgba(0,0,0,0.02); color: rgba(0,0,0,0.5);
+        }
+        .step-clue { font-size: 0.9rem; line-height: 1.5; color: rgba(31,41,51,0.9); }
+        .step-actions {
+            margin-top: 4px; display: flex; justify-content: space-between;
+            align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+        .step-cta {
+            padding: 8px 14px; border-radius: 999px; border: none; cursor: pointer;
+            font-size: 0.9rem; font-weight: 600;
+            background: linear-gradient(135deg, var(--secondary), #1b7d7b);
+            color: #fff; display: inline-flex; align-items: center; gap: 6px;
+            box-shadow: 0 8px 20px rgba(20,87,85,0.4);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.2s ease;
+        }
+        .step-cta:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(20,87,85,0.6); filter: brightness(1.08); }
+        .step-cta:active { transform: translateY(1px) scale(0.98); }
+        .step-cta.disabled { cursor: not-allowed; background: #d1d5db; box-shadow: none; }
+        .step-meta { font-size: 0.8rem; color: rgba(31,41,51,0.65); }
+        .step-completed-pill {
+            font-size: 0.78rem; padding: 3px 10px; border-radius: 999px;
+            background: rgba(255,215,138,0.18); border: 1px solid rgba(183,107,36,0.45);
+            color: rgba(183,107,36,0.96); display: inline-flex; align-items: center; gap: 5px;
+        }
+        #final-screen { display: none; padding: 10px 0 26px; animation: fadeIn 0.5s ease-out; }
+        .final-card {
+            position: relative; background: rgba(255,255,255,0.96);
+            border-radius: 20px; padding: 20px 16px 24px;
+            box-shadow: 0 16px 44px rgba(0,0,0,0.18);
+            border: 1px solid rgba(20,87,85,0.16); overflow: hidden;
+        }
+        .final-card::before, .final-card::after {
+            content: ""; position: absolute; border-radius: 999px; filter: blur(42px); opacity: 0.7;
+        }
+        .final-card::before {
+            width: 180px; height: 180px; left: -60px; top: -80px;
+            background: radial-gradient(circle, #ffd78a 0, #f6b469 40%, rgba(246,180,105,0) 70%);
+        }
+        .final-card::after {
+            width: 220px; height: 220px; right: -80px; bottom: -120px;
+            background: radial-gradient(circle, #8bd5c0 0, #145755 45%, rgba(20,87,85,0) 75%);
+        }
+        .final-inner { position: relative; z-index: 1; }
+        .final-title { font-size: 1.5rem; text-align: center; margin-bottom: 10px; color: var(--secondary); }
+        .final-message { font-size: 0.98rem; text-align: center; line-height: 1.6; margin-bottom: 16px; }
+        .final-action { text-align: center; font-size: 0.9rem; color: rgba(31,41,51,0.8); }
+        .final-badge-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+        .final-badge {
+            font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em;
+            padding: 4px 10px; border-radius: 999px;
+            border: 1px solid rgba(183,107,36,0.6);
+            background: rgba(255,215,138,0.5); color: rgba(92,55,20,0.96);
+        }
+        footer { padding: 10px 16px 14px; font-size: 0.76rem; text-align: center; color: rgba(31,41,51,0.7); }
+        .confetti-container { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 50; }
+        .confetti-piece { position: absolute; width: 8px; height: 14px; opacity: 0; will-change: transform, opacity; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @media (min-width: 768px) {
+            main { padding: 20px 18px 26px; }
+            #map { height: 340px; }
+            .map-and-steps { flex-direction: row; align-items: flex-start; }
+            .map-and-steps > * { flex: 1; }
+            .steps-list { margin-top: 0; }
+            .welcome-card { padding: 26px 24px 30px; }
+            .welcome-title { font-size: 1.9rem; }
+            .welcome-subtitle { font-size: 1.2rem; }
+        }
+        @media (min-width: 1024px) {
+            #map { height: 380px; }
+            .step-card { padding: 12px 14px 14px; }
+        }
+    </style>
 </head>
 <body>
-  <div class="app">
+<div class="app">
     <header>
-      <h1>
-        L'Anniversaire de Thomas &amp; Anne-Sophie
-        <span class="cake">🎂</span>
-      </h1>
-      <p class="subtitle">Scavenger hunt à Bayeux · 5 étapes à débloquer</p>
+        <div class="brand-title">L'Anniversaire de Thomas & Anne-Sophie</div>
+        <div class="brand-subtitle">Chasse aux lieux à Bayeux 🗺️</div>
     </header>
-
     <main>
-      <section class="intro" aria-label="Introduction">
-        <p>
-          Pars sur les traces de Thomas et retrouve les lieux qui ont forgé son histoire à Bayeux.
-          À chaque lieu découvert, n'oublie pas de prendre une photo de groupe devant l'endroit ! 📸
-        </p>
-      </section>
+        <section id="welcome-screen">
+            <div class="welcome-card">
+                <div class="welcome-inner">
+                    <h1 class="welcome-title">L'Anniversaire de Thomas & Anne-Sophie 🎂</h1>
+                    <h2 class="welcome-subtitle">Chasse aux lieux à Bayeux 🗺️</h2>
+                    <p class="welcome-description">
+                        Pars sur les traces de Thomas et retrouve les lieux qui ont marqué ses débuts à Bayeux.
+                        En équipe, découvrez les endroits symboliques de sa vie, suivez les indices, et validez chaque étape directement sur la carte.
+                    </p>
+                    <div class="highlight-box">
+                        <div class="highlight-title">📸 À chaque lieu découvert, une photo de groupe est obligatoire !</div>
+                        <div>Devant chaque lieu retrouvé, prenez une belle photo de groupe. Toutes les photos seront partagées avec Thomas & Anne-Sophie pour conserver un souvenir de cette journée 🎉</div>
+                    </div>
+                    <div class="welcome-actions">
+                        <button type="button" id="start-btn" class="primary-btn">
+                            <span>Commencer l'aventure</span>
+                            <span class="primary-btn-icon">▶</span>
+                        </button>
+                        <div class="welcome-meta">Mode collaboratif · 5 étapes à débloquer · Progression sauvegardée automatiquement</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-      <section class="progress-container" aria-label="Progression">
-        <div class="progress-label">
-          <span>Progression</span>
-          <span id="progress-text">0 / 5 étapes complétées</span>
-        </div>
-        <div class="progress-bar-outer" aria-hidden="true">
-          <div id="progress-bar" class="progress-bar-inner"></div>
-        </div>
-      </section>
+        <section id="main-app">
+            <div class="top-info">
+                <div class="top-title">Sur les traces de Thomas à Bayeux</div>
+                <div class="top-subtitle">Suivez les indices un par un, déplacez-vous dans Bayeux, et validez chaque lieu une fois que vous êtes tous devant. La carte se mettra à jour au fil de votre progression.</div>
+                <div class="progress-container">
+                    <div class="progress-label-row">
+                        <span>Progression de la chasse</span>
+                        <span id="progress-steps-label" class="progress-steps-indicator">0 / 5 étapes</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
 
-      <section class="steps" aria-label="Étapes de la chasse au trésor">
-        <!-- Step 1 -->
-        <article class="step-card" data-step="1" data-step-label="Étape 1">
-          <div class="step-header">
-            <h2 class="step-title">Le Collège de Thomas</h2>
-            <span class="step-status pending" data-status-label>À faire</span>
-          </div>
-          <p class="step-clue">
-            Thomas a fait ses années collège dans un établissement qui porte le nom d'un grand humaniste normand du XVe siècle.
-            Sauras-tu retrouver ce collège à Bayeux ? N'oublie pas de prendre une photo de groupe devant l'entrée ! 📸
-          </p>
-          <p class="photo-reminder">
-            <span class="icon">📷</span>
-            <span>Pense à prendre une photo de groupe devant le lieu avant de valider.</span>
-          </p>
-          <div class="step-actions">
-            <button class="validate-btn" data-validate-button>
-              <span>J'y suis !</span>
-              <span class="icon">📸</span>
-            </button>
-          </div>
-        </article>
+            <div class="map-and-steps">
+                <div id="map"></div>
+                <div>
+                    <div class="steps-list" id="steps-list">
 
-        <!-- Step 2 -->
-        <article class="step-card hidden" data-step="2" data-step-label="Étape 2">
-          <div class="step-header">
-            <h2 class="step-title">La Marche d'Eurodif</h2>
-            <span class="step-status pending" data-status-label>À faire</span>
-          </div>
-          <p class="step-clue">
-            Eurodif n'existe plus, mais le grand magasin qui l'a remplacé est bien connu à Bayeux.
-            Il se trouve dans un quart, pas loin de la cathédrale. Le magasin actuel est fermé aujourd'hui...
-            Cherche la vitrine arrondie en quart de cercle qui donne pile en face d'un bar et d'un magasin de vêtements pour hommes.
-            C'est sur cette petite marche que Thomas et ses amis squattaient ! 📸
-          </p>
-          <p class="photo-reminder">
-            <span class="icon">📷</span>
-            <span>Prenez la pose devant la vitrine avant de cliquer sur &laquo; J'y suis ! &raquo;.</span>
-          </p>
-          <div class="step-actions">
-            <button class="validate-btn disabled" data-validate-button>
-              <span>J'y suis !</span>
-              <span class="icon">📸</span>
-            </button>
-          </div>
-        </article>
+                        <!-- Étape 1 -->
+                        <article class="step-card" data-step="1">
+                            <div class="step-header">
+                                <div class="step-number">1</div>
+                                <div class="step-title">Le Collège de Thomas 🏫</div>
+                                <div class="step-status" data-status-label>Débloqué</div>
+                            </div>
+                            <div class="step-clue">
+                                Thomas a passé ses années collège dans un établissement scolaire de Bayeux qui porte le nom d'un grand humaniste normand du XVe siècle, auteur de la célèbre phrase <em>"Vox populi, vox Dei"</em>. Retrouvez ce collège !
+                            </div>
+                            <div class="step-actions">
+                                <button type="button" class="step-cta" data-step-btn><span>Nous y sommes ! 📸</span></button>
+                                <div class="step-meta">Étape 1 sur 5 · Validez quand tout le groupe est devant le collège.</div>
+                            </div>
+                        </article>
 
-        <!-- Step 3 -->
-        <article class="step-card hidden" data-step="3" data-step-label="Étape 3">
-          <div class="step-header">
-            <h2 class="step-title">La Halle aux Grains</h2>
-            <span class="step-status pending" data-status-label>À faire</span>
-          </div>
-          <p class="step-clue">
-            Rendez-vous tout au bout de la rue principale de Bayeux. Il n'y a plus rien après...
-            C'est là que Thomas a organisé son premier concert. Cherche le bâtiment aux grandes arches imposantes. 📸
-          </p>
-          <p class="photo-reminder">
-            <span class="icon">📷</span>
-            <span>Une photo de groupe devant les grandes arches s'impose avant de valider !</span>
-          </p>
-          <div class="step-actions">
-            <button class="validate-btn disabled" data-validate-button>
-              <span>J'y suis !</span>
-              <span class="icon">📸</span>
-            </button>
-          </div>
-        </article>
+                        <!-- Étape 2 -->
+                        <article class="step-card locked" data-step="2">
+                            <div class="step-header">
+                                <div class="step-number">2</div>
+                                <div class="step-title">La Marche d'Eurodif 🛋️</div>
+                                <div class="step-status locked-label" data-status-label>Verrouillé</div>
+                            </div>
+                            <div class="step-clue">
+                                Le magasin s'appelait Eurodif, mais il n'existe plus sous ce nom. C'est un grand magasin de textile, pas loin de la cathédrale. Cherchez une façade avec une vitrine en quart de rond arrondie. Quand vous serez au bon endroit, vous serez pile devant un bar et un magasin de vêtements pour hommes. C'est sur cette petite marche arrondie que Thomas squattait avec ses amis !
+                            </div>
+                            <div class="step-actions">
+                                <button type="button" class="step-cta disabled" data-step-btn disabled><span>Nous y sommes ! 📸</span></button>
+                                <div class="step-meta">Se débloque après validation de l'étape 1.</div>
+                            </div>
+                        </article>
 
-        <!-- Step 4 -->
-        <article class="step-card hidden" data-step="4" data-step-label="Étape 4">
-          <div class="step-header">
-            <h2 class="step-title">Le Premier Synthétiseur</h2>
-            <span class="step-status pending" data-status-label>À faire</span>
-          </div>
-          <p class="step-clue">
-            Thomas a toujours été passionné de synthétiseur. Pour trouver son tout premier instrument,
-            il a dû chercher dans les environs de la Place aux Pommes. Y aurait-il un magasin de musique par là ? 📸
-          </p>
-          <p class="photo-reminder">
-            <span class="icon">📷</span>
-            <span>Immortalisez l'endroit où le premier synthétiseur a été trouvé avant de valider.</span>
-          </p>
-          <div class="step-actions">
-            <button class="validate-btn disabled" data-validate-button>
-              <span>J'y suis !</span>
-              <span class="icon">📸</span>
-            </button>
-          </div>
-        </article>
+                        <!-- Étape 3 -->
+                        <article class="step-card locked" data-step="3">
+                            <div class="step-header">
+                                <div class="step-number">3</div>
+                                <div class="step-title">La Halle aux Grains 🎸</div>
+                                <div class="step-status locked-label" data-status-label>Verrouillé</div>
+                            </div>
+                            <div class="step-clue">
+                                C'est ici que Thomas a organisé son premier concert ! Rendez-vous tout au bout de la rue principale de Bayeux. Il n'y a plus rien après. Cherchez un bâtiment avec de grandes arches imposantes.
+                            </div>
+                            <div class="step-actions">
+                                <button type="button" class="step-cta disabled" data-step-btn disabled><span>Nous y sommes ! 📸</span></button>
+                                <div class="step-meta">Se débloque après validation de l'étape 2.</div>
+                            </div>
+                        </article>
 
-        <!-- Step 5 -->
-        <article class="step-card hidden" data-step="5" data-step-label="Étape 5">
-          <div class="step-header">
-            <h2 class="step-title">Le Lieu Préféré de Thomas</h2>
-            <span class="step-status pending" data-status-label>À faire</span>
-          </div>
-          <p class="step-clue">
-            Derrière l'hôpital de Bayeux se cache un endroit vraiment serein et magnifique, idéal pour se reposer et profiter du calme.
-            C'est le lieu préféré de Thomas à Bayeux. Sauras-tu le trouver ? 📸
-          </p>
-          <p class="photo-reminder">
-            <span class="icon">📷</span>
-            <span>La dernière photo de groupe : devant le lieu préféré de Thomas !</span>
-          </p>
-          <div class="step-actions">
-            <button class="validate-btn disabled" data-validate-button>
-              <span>J'y suis !</span>
-              <span class="icon">📸</span>
-            </button>
-          </div>
-        </article>
-      </section>
+                        <!-- Étape 4 -->
+                        <article class="step-card locked" data-step="4">
+                            <div class="step-header">
+                                <div class="step-number">4</div>
+                                <div class="step-title">Le Premier Synthétiseur 🎹</div>
+                                <div class="step-status locked-label" data-status-label>Verrouillé</div>
+                            </div>
+                            <div class="step-clue">
+                                Thomas était passionné de synthétiseur. Il a dû trouver son tout premier instrument quelque part à Bayeux... Cherchez un magasin de musique non loin de la Place aux Pommes. C'est là que tout a commencé musicalement pour lui !
+                            </div>
+                            <div class="step-actions">
+                                <button type="button" class="step-cta disabled" data-step-btn disabled><span>Nous y sommes ! 📸</span></button>
+                                <div class="step-meta">Se débloque après validation de l'étape 3.</div>
+                            </div>
+                        </article>
 
-      <!-- Final section -->
-      <section id="final-section" class="final-section hidden" aria-label="Fin de la chasse au trésor">
-        <p class="final-message">
-          🎉 Bravo ! Vous avez retrouvé tous les lieux de la vie de Thomas à Bayeux !
-          Merci d'avoir participé à cette aventure.
-          Joyeux anniversaire Thomas &amp; Anne-Sophie ! 🎂
-        </p>
-        <div class="final-map-wrapper" aria-label="Carte de Bayeux">
-          <iframe
-            title="Carte de Bayeux (OpenStreetMap)"
-            src="https://www.openstreetmap.org/export/embed.html?bbox=-0.7139%2C49.2695%2C-0.6915%2C49.2825&amp;layer=mapnik&amp;marker=49.2760%2C-0.7025">
-          </iframe>
-        </div>
-      </section>
+                        <!-- Étape 5 -->
+                        <article class="step-card locked" data-step="5">
+                            <div class="step-header">
+                                <div class="step-number">5</div>
+                                <div class="step-title">Le Lieu Préféré de Thomas ❤️</div>
+                                <div class="step-status locked-label" data-status-label>Verrouillé</div>
+                            </div>
+                            <div class="step-clue">
+                                Derrière l'hôpital de Bayeux se cache un endroit vraiment serein et magnifique, idéal pour se reposer et profiter. C'est le lieu préféré de Thomas à Bayeux. Allez le découvrir !
+                            </div>
+                            <div class="step-actions">
+                                <button type="button" class="step-cta disabled" data-step-btn disabled><span>Nous y sommes ! 📸</span></button>
+                                <div class="step-meta">Dernière étape ! Se débloque après validation de l'étape 4.</div>
+                            </div>
+                        </article>
+                    </div>
 
-      <section class="reset-section">
-        <button class="reset-btn" id="reset-btn">
-          <span class="icon">🔄</span>
-          <span>Réinitialiser la chasse</span>
-        </button>
-      </section>
+                    <div id="final-screen">
+                        <div class="final-card">
+                            <div class="final-inner">
+                                <h2 class="final-title">🎉 Bravo ! Vous avez retrouvé tous les lieux de la vie de Thomas !</h2>
+                                <div class="final-badge-row">
+                                    <div class="final-badge">Chasse terminée</div>
+                                    <div class="final-badge">Équipe au complet</div>
+                                </div>
+                                <p class="final-message">
+                                    Vous avez parcouru Bayeux en suivant les traces de Thomas, retrouvé ses lieux de jeunesse, ses débuts musicaux, et son endroit préféré pour se ressourcer.
+                                </p>
+                                <p class="final-action">
+                                    Merci d'avoir participé à cette aventure !<br/>
+                                    <strong>Envoyez toutes vos photos à Thomas & Anne-Sophie 📸❤️</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
+    <footer>Progression sauvegardée sur cet appareil. Vous pouvez fermer et rouvrir la page : votre avancée sera conservée.</footer>
+</div>
 
-    <footer>
-      Application HTML autonome · Progressez étape par étape · Les données sont stockées localement (LocalStorage).
-    </footer>
-  </div>
+<div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
 
-  <div id="confetti-root" class="confetti-container hidden" aria-hidden="true"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-o9N1j7kGStbFhYdGqkrs9jwYvZk0s8MciP3p3p3pqtM=" crossorigin=""></script>
+<script>
+(function () {
+    const STORAGE_KEY = "anniv-thomas-anne-sophie-progress";
+    const stepsConfig = [
+        { id: 1, title: "Le Collège de Thomas 🏫", coords: [49.2748, -0.7045] },
+        { id: 2, title: "La Marche d'Eurodif 🛋️", coords: [49.2769, -0.7031] },
+        { id: 3, title: "La Halle aux Grains 🎸", coords: [49.2755, -0.7012] },
+        { id: 4, title: "Le Premier Synthétiseur 🎹", coords: [49.2771, -0.7038] },
+        { id: 5, title: "Le Lieu Préféré de Thomas ❤️", coords: [49.2780, -0.6998] }
+    ];
 
-  <script>
-    (function () {
-      const TOTAL_STEPS = 5;
-      const STORAGE_KEY = "anniversaire-thomas-anne-sophie-progress";
+    let progressState = { completedSteps: [], started: false };
 
-      const stepCards = Array.from(document.querySelectorAll(".step-card"));
-      const progressText = document.getElementById("progress-text");
-      const progressBar = document.getElementById("progress-bar");
-      const finalSection = document.getElementById("final-section");
-      const resetBtn = document.getElementById("reset-btn");
-      const confettiRoot = document.getElementById("confetti-root");
-
-      function loadProgress() {
+    function loadProgress() {
         try {
-          const stored = localStorage.getItem(STORAGE_KEY);
-          if (!stored) return 0;
-          const value = parseInt(stored, 10);
-          if (isNaN(value) || value < 0 || value > TOTAL_STEPS) return 0;
-          return value;
-        } catch (e) {
-          return 0;
-        }
-      }
-
-      function saveProgress(count) {
-        try {
-          localStorage.setItem(STORAGE_KEY, String(count));
-        } catch (e) {
-          // ignore
-        }
-      }
-
-      function updateProgressUI(completedSteps) {
-        progressText.textContent = completedSteps + " / " + TOTAL_STEPS + " étapes complétées";
-        const percent = (completedSteps / TOTAL_STEPS) * 100;
-        progressBar.style.width = percent + "%";
-      }
-
-      function updateStepsUI(completedSteps) {
-        stepCards.forEach((card) => {
-          const stepNumber = parseInt(card.dataset.step, 10);
-          const statusLabel = card.querySelector("[data-status-label]");
-          const button = card.querySelector("[data-validate-button]");
-
-          const isCompleted = stepNumber <= completedSteps;
-          const isCurrent = stepNumber === completedSteps + 1;
-
-          card.classList.toggle("hidden", !isCompleted && !isCurrent);
-
-          if (isCompleted) {
-            statusLabel.textContent = "Validée";
-            statusLabel.classList.remove("pending");
-            statusLabel.classList.add("done");
-            button.classList.add("disabled");
-            button.disabled = true;
-          } else if (isCurrent) {
-            statusLabel.textContent = "En cours";
-            statusLabel.classList.remove("done");
-            statusLabel.classList.add("pending");
-            button.classList.remove("disabled");
-            button.disabled = false;
-          } else {
-            statusLabel.textContent = "À faire";
-            statusLabel.classList.remove("done");
-            statusLabel.classList.add("pending");
-            button.classList.add("disabled");
-            button.disabled = true;
-          }
-        });
-
-        finalSection.classList.toggle("hidden", completedSteps < TOTAL_STEPS);
-      }
-
-      function createConfettiBurst() {
-        confettiRoot.classList.remove("hidden");
-        const colors = [
-          "#B76B24",
-          "#145755",
-          "#ffc06e",
-          "#ffffff",
-          "#ff8b8b"
-        ];
-        const pieces = 70;
-
-        for (let i = 0; i < pieces; i++) {
-          const piece = document.createElement("div");
-          piece.className = "confetti-piece";
-
-          const startX = Math.random() * window.innerWidth;
-          const endX = startX + (Math.random() * 160 - 80);
-          const midX = startX + (Math.random() * 80 - 40);
-
-          piece.style.left = startX + "px";
-          piece.style.setProperty("--x-start", "0px");
-          piece.style.setProperty("--x-mid", (midX - startX) + "px");
-          piece.style.setProperty("--x-end", (endX - startX) + "px");
-
-          piece.style.backgroundColor = colors[i % colors.length];
-          piece.style.animationDelay = (Math.random() * 0.4) + "s";
-
-          confettiRoot.appendChild(piece);
-
-          piece.addEventListener("animationend", function () {
-            piece.remove();
-          });
-        }
-
-        setTimeout(() => {
-          confettiRoot.classList.add("hidden");
-        }, 3200);
-      }
-
-      function init() {
-        let completedSteps = loadProgress();
-
-        updateProgressUI(completedSteps);
-        updateStepsUI(completedSteps);
-
-        if (completedSteps === TOTAL_STEPS) {
-          setTimeout(createConfettiBurst, 600);
-        }
-
-        stepCards.forEach((card) => {
-          const button = card.querySelector("[data-validate-button]");
-          if (!button) return;
-
-          button.addEventListener("click", () => {
-            if (button.disabled) return;
-            const stepNumber = parseInt(card.dataset.step, 10);
-
-            if (stepNumber === completedSteps + 1) {
-              completedSteps = stepNumber;
-              saveProgress(completedSteps);
-              updateProgressUI(completedSteps);
-              updateStepsUI(completedSteps);
-
-              if (completedSteps === TOTAL_STEPS) {
-                createConfettiBurst();
-                card.scrollIntoView({ behavior: "smooth", block: "center" });
-              } else {
-                const nextCard = stepCards.find(c => parseInt(c.dataset.step, 10) === completedSteps + 1);
-                if (nextCard) {
-                  nextCard.scrollIntoView({ behavior: "smooth", block: "start" });
-                }
-              }
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.completedSteps)) {
+                progressState.completedSteps = parsed.completedSteps.map(Number).filter(Boolean);
             }
-          });
+            if (typeof parsed.started === "boolean") progressState.started = parsed.started;
+        } catch (e) {}
+    }
+
+    function saveProgress() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progressState)); } catch (e) {}
+    }
+
+    const welcomeScreenEl = document.getElementById("welcome-screen");
+    const mainAppEl = document.getElementById("main-app");
+    const startBtn = document.getElementById("start-btn");
+    const progressBarFillEl = document.getElementById("progress-bar-fill");
+    const progressStepsLabelEl = document.getElementById("progress-steps-label");
+    const stepsListEl = document.getElementById("steps-list");
+    const finalScreenEl = document.getElementById("final-screen");
+    const confettiContainerEl = document.getElementById("confetti-container");
+
+    loadProgress();
+
+    if (progressState.started) {
+        welcomeScreenEl.style.display = "none";
+        mainAppEl.style.display = "flex";
+    }
+
+    startBtn.addEventListener("click", function () {
+        progressState.started = true;
+        saveProgress();
+        welcomeScreenEl.style.display = "none";
+        mainAppEl.style.display = "flex";
+        setTimeout(function () { if (window.mapInstance) window.mapInstance.invalidateSize(); }, 200);
+    });
+
+    const map = L.map("map", { zoomControl: true }).setView([49.2764, -0.7024], 15);
+    window.mapInstance = map;
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    const stepMarkers = {};
+
+    function addMarkerForStep(stepId) {
+        const step = stepsConfig.find(s => s.id === stepId);
+        if (!step || stepMarkers[stepId]) return;
+        const marker = L.marker(step.coords, { title: step.title });
+        marker.bindPopup("<strong>" + step.title + "</strong><br>Étape validée 🎉");
+        marker.addTo(map);
+        stepMarkers[stepId] = marker;
+    }
+
+    function spawnConfettiPiece() {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        const colors = ["#B76B24", "#145755", "#ffcf6c", "#f87171", "#34d399", "#60a5fa"];
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        const startX = Math.random() * window.innerWidth;
+        const duration = 4000 + Math.random() * 2000;
+        const delay = Math.random() * 500;
+        const rotate = Math.random() * 360;
+        piece.style.left = startX + "px";
+        piece.style.top = "-20px";
+        piece.style.opacity = "1";
+        const animName = "cf" + Math.random().toString(36).substr(2, 6);
+        const kf = `@keyframes ${animName} {
+            0% { transform: translate3d(0,0,0) rotate(${rotate}deg); opacity:1; }
+            80% { transform: translate3d(${(Math.random()-0.5)*200}px,${window.innerHeight+40}px,0) rotate(${rotate+180}deg); opacity:1; }
+            100% { transform: translate3d(${(Math.random()-0.5)*260}px,${window.innerHeight+55}px,0) rotate(${rotate+270}deg); opacity:0; }
+        }`;
+        try { document.styleSheets[0].insertRule(kf, document.styleSheets[0].cssRules.length); } catch(e) {}
+        piece.style.animation = `${animName} ${duration}ms linear ${delay}ms forwards`;
+        confettiContainerEl.appendChild(piece);
+        setTimeout(function () { if (piece.parentNode) piece.parentNode.removeChild(piece); }, duration + delay + 500);
+    }
+
+    function launchFinalConfetti() {
+        let created = 0;
+        const interval = setInterval(function () {
+            spawnConfettiPiece();
+            if (++created >= 120) clearInterval(interval);
+        }, 40);
+    }
+
+    function updateUIFromProgress() {
+        const completed = progressState.completedSteps.slice().sort((a, b) => a - b);
+        const completedCount = completed.length;
+        const totalSteps = stepsConfig.length;
+
+        progressBarFillEl.style.width = (completedCount / totalSteps * 100) + "%";
+        progressStepsLabelEl.textContent = completedCount + " / " + totalSteps + " étapes";
+
+        stepsConfig.forEach(step => {
+            const stepId = step.id;
+            const card = stepsListEl.querySelector('.step-card[data-step="' + stepId + '"]');
+            if (!card) return;
+            const btn = card.querySelector("[data-step-btn]");
+            const statusLabel = card.querySelector("[data-status-label]");
+            const isCompleted = completed.includes(stepId);
+            const previousCompleted = stepId === 1 || completed.includes(stepId - 1);
+
+            if (isCompleted) {
+                card.classList.remove("locked");
+                if (btn) { btn.classList.add("disabled"); btn.disabled = true; }
+                if (statusLabel) { statusLabel.textContent = "Étape validée"; statusLabel.classList.remove("locked-label"); }
+                if (!card.querySelector(".step-completed-pill")) {
+                    const pill = document.createElement("div");
+                    pill.className = "step-completed-pill";
+                    pill.innerHTML = '<span class="icon">✅</span><span>Lieu trouvé & photo prise !</span>';
+                    const actions = card.querySelector(".step-actions");
+                    if (actions) actions.appendChild(pill); else card.appendChild(pill);
+                }
+                addMarkerForStep(stepId);
+            } else if (previousCompleted) {
+                card.classList.remove("locked");
+                if (btn) { btn.classList.remove("disabled"); btn.disabled = false; }
+                if (statusLabel) { statusLabel.textContent = "Débloqué"; statusLabel.classList.remove("locked-label"); }
+            } else {
+                card.classList.add("locked");
+                if (btn) { btn.classList.add("disabled"); btn.disabled = true; }
+                if (statusLabel) { statusLabel.textContent = "Verrouillé"; statusLabel.classList.add("locked-label"); }
+            }
         });
 
-        resetBtn.addEventListener("click", () => {
-          if (!confirm("Réinitialiser la progression et recommencer la chasse ?")) {
-            return;
-          }
-          completedSteps = 0;
-          saveProgress(completedSteps);
-          updateProgressUI(completedSteps);
-          updateStepsUI(completedSteps);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      }
+        completed.forEach(stepId => addMarkerForStep(stepId));
 
-      document.addEventListener("DOMContentLoaded", init);
-    })();
-  </script>
+        if (completedCount === totalSteps) {
+            finalScreenEl.style.display = "block";
+            launchFinalConfetti();
+        } else {
+            finalScreenEl.style.display = "none";
+        }
+    }
+
+    updateUIFromProgress();
+
+    stepsListEl.addEventListener("click", function (event) {
+        const btn = event.target.closest("[data-step-btn]");
+        if (!btn || btn.disabled || btn.classList.contains("disabled")) return;
+        const card = btn.closest(".step-card");
+        if (!card) return;
+        const stepId = parseInt(card.getAttribute("data-step"), 10);
+        if (!stepId || progressState.completedSteps.includes(stepId)) return;
+        progressState.completedSteps.push(stepId);
+        saveProgress();
+        updateUIFromProgress();
+        const step = stepsConfig.find(s => s.id === stepId);
+        if (step && step.coords) {
+            map.setView(step.coords, 17, { animate: true });
+            if (stepMarkers[stepId]) stepMarkers[stepId].openPopup();
+        }
+        window.scrollTo({ top: card.offsetTop - 80, behavior: "smooth" });
+    });
+
+    window.addEventListener("resize", function () { if (map) map.invalidateSize(); });
+    document.addEventListener("visibilitychange", function () {
+        if (document.visibilityState === "visible" && map) map.invalidateSize();
+    });
+})();
+</script>
 </body>
 </html>
